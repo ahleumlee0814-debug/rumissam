@@ -73,6 +73,8 @@ img{max-width:100%}
 
 <style>
 .banner{position:relative;height:clamp(200px,34vw,340px);background:linear-gradient(120deg,#1d4257 0%,#1c7f7c 45%,#4a9fd8 100%);overflow:hidden;background-size:cover;background-position:center}
+.banner.has-photo{height:auto;aspect-ratio:3/1;background-color:#faf3e3;background-size:cover;background-position:center 57%;background-repeat:no-repeat}
+@media (max-width:720px){.banner.has-photo{aspect-ratio:1300/560;background-size:157% auto;background-position:center 59%}}
 .banner svg{position:absolute;left:0;bottom:0;width:100%;height:70%}
 .banner .slot{position:absolute;right:14px;bottom:8px;color:#fff;opacity:.55;font-size:11px;letter-spacing:.1em}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-bottom:1px solid var(--line)}
@@ -242,7 +244,7 @@ details p{margin:0 0 18px}
           </ul>
         </div>
       </div>
-      <div class="photo col" data-slot="3" style="margin-top:28px;aspect-ratio:4/3"><span>PHOTO 3</span></div>
+      <div class="photo col" data-slot="3" style="margin-top:28px;aspect-ratio:4/3;background-position:center 60%"><span>PHOTO 3</span></div>
     </div>
   </section>
 
@@ -514,10 +516,10 @@ details p{margin:0 0 18px}
 
 <script>
 // 사진 넣는 법: 아래 PHOTOS에 번호별 이미지 주소(또는 data: URI)를 넣으면 해당 자리에 표시됩니다.
-const PHOTOS = { 1:"", 2:"images/profile.jpg", 3:"images/counsel.jpg", 4:"images/tci.jpg" };
+const PHOTOS = { 1:"images/banner.jpg", 2:"images/profile.jpg", 3:"images/counsel.jpg", 4:"images/tci.jpg" };
 const VIEWS = ["home","tci","counsel","music","lecture","contact"];
 function applyPhotos(){
-  if(PHOTOS[1]){const b=document.getElementById("banner");b.style.backgroundImage=`url("${PHOTOS[1]}")`;b.querySelector("svg").style.display="none";document.getElementById("bannerSlot").style.display="none";}
+  if(PHOTOS[1]){const b=document.getElementById("banner");b.style.backgroundImage=`url("${PHOTOS[1]}")`;b.classList.add("has-photo");b.querySelector("svg").style.display="none";document.getElementById("bannerSlot").style.display="none";}
   document.querySelectorAll(".photo[data-slot]").forEach(el=>{const u=PHOTOS[el.dataset.slot];if(u){el.style.backgroundImage=`url("${u}")`;el.classList.add("has");}});
 }
 function show(){
