@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
 
+# AI 검색·답변 엔진 크롤러 허용 (ChatGPT, Claude, Perplexity, Google AI)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://xn--2w2b29bn5j.com/sitemap.xml
